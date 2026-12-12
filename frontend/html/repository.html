@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Research Papers - UIU ScholarConnect Repository</title>
+  <!-- Global & Repository Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/repository.css">
+</head>
+<body>
+
+  <!-- Verification Ribbon -->
+  <div class="uiu-exclusive-banner">
+    <span class="uiu-exclusive-badge">OPEN ACCESS REPOSITORY</span>
+    <span>UIU Institutional Archive: Free, peer-reviewed, and verified research from UIU students, faculty &amp; alumni.</span>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">U</div>
+        <div class="brand-text">
+          <h1>ScholarConnect</h1>
+          <span>UIU Research Platform</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="repository.html" class="nav-link active">Search Papers</a>
+        <a href="coauthors.html" class="nav-link">Find Co-Authors</a>
+        <a href="upload-paper.html" class="nav-link">Share Paper</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="profile.html" id="nav-user-pill" class="user-pill" title="View Verified UIU Profile">
+          <div id="nav-user-avatar" class="user-avatar-small">--</div>
+          <div class="user-pill-info">
+            <span id="nav-user-name" class="user-pill-name">Profile</span>
+            <span id="nav-user-role" class="user-pill-role">Verification Status</span>
+          </div>
+        </a>
+        <a href="upload-paper.html" class="btn btn-primary btn-sm">+ Share Paper</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="container page-header-content">
+      <div>
+        <h1 class="page-title">Searchable UIU Research Repository</h1>
+        <p class="page-subtitle">Discover peer-reviewed papers, preprints, conference proceedings, and thesis capstones by UIU scholars.</p>
+      </div>
+      <div>
+        <a href="upload-paper.html" class="btn btn-primary">&#x1F4E4; Deposit Your Paper</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Repository Main Section -->
+  <main class="container section-padding" style="padding-top: 0;">
+    <div class="repo-layout">
+
+      <!-- Left Filter Sidebar (Options & counts populated dynamically from backend) -->
+      <aside class="filter-sidebar" id="repo-filter-sidebar">
+        <div class="filter-sidebar-header">
+          <span class="filter-sidebar-title">&#x1F50D; Filter Repository</span>
+          <button type="reset" id="filter-reset-btn" class="filter-reset-btn">Reset All</button>
+        </div>
+
+        <!-- Filter: Department -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            <span>UIU Department</span>
+          </div>
+          <div id="filter-departments" data-endpoint="/api/filters/departments">
+            <!-- Dynamic department checkboxes injected here -->
+          </div>
+        </div>
+
+        <!-- Filter: Author Verification Status -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            <span>Author Verification</span>
+          </div>
+          <div id="filter-verification" data-endpoint="/api/filters/author-roles">
+            <!-- Dynamic author status checkboxes injected here -->
+          </div>
+        </div>
+
+        <!-- Filter: Publication Type -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            <span>Publication Type</span>
+          </div>
+          <div id="filter-pub-types" data-endpoint="/api/filters/publication-types">
+            <!-- Dynamic publication type checkboxes injected here -->
+          </div>
+        </div>
+
+        <!-- Filter: Publication Year -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            <span>Year</span>
+          </div>
+          <div id="filter-years" data-endpoint="/api/filters/years">
+            <!-- Dynamic year checkboxes injected here -->
+          </div>
+        </div>
+
+        <!-- Filter: Topics -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            <span>Research Domains</span>
+          </div>
+          <input type="text" id="filter-topic-search" placeholder="Quick search topic..." class="filter-search-input">
+          <div id="filter-topics" data-endpoint="/api/filters/topics">
+            <!-- Dynamic topic checkboxes injected here -->
+          </div>
+        </div>
+
+        <!-- Filter: Open Access Attributes -->
+        <div class="filter-group">
+          <div class="filter-group-title">
+            <span>Access &amp; Artifacts</span>
+          </div>
+          <div id="filter-access" data-endpoint="/api/filters/access-types">
+            <!-- Dynamic access checkboxes injected here -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Content: Results & Cards -->
+      <section class="repo-main">
+
+        <!-- Search & Control Toolbar -->
+        <div class="repo-top-bar">
+          <form id="repo-search-form" class="repo-search-row">
+            <div class="repo-search-input-box">
+              <span class="repo-search-icon">&#x1F50D;</span>
+              <input type="text" id="repo-search-input" name="q" placeholder="Search by paper title, abstract keywords, DOI, or author name...">
+            </div>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+
+          <div class="repo-controls-row">
+            <div class="active-filter-chips" id="active-filter-chips">
+              <!-- Active filter chips injected dynamically -->
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <span>Sort by:</span>
+              <select id="repo-sort-select" class="repo-sort-select">
+                <option value="recent">Most Recent</option>
+                <option value="cited">Highest Citations</option>
+                <option value="downloads">Most Downloaded</option>
+                <option value="alpha">Title (A-Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="results-summary" style="margin-bottom: 16px; font-size: 0.88rem; color: var(--text-muted);">
+          <!-- Populated dynamically with total result count -->
+        </div>
+
+        <!-- Papers List (Populated dynamically from backend) -->
+        <div class="papers-list" id="papers-list" data-endpoint="/api/papers">
+          <div class="empty-state">
+            Research papers matching your criteria will be loaded here from the repository database.
+          </div>
+        </div>
+
+        <!-- Pagination (Populated dynamically from backend) -->
+        <div class="pagination" id="repo-pagination">
+          <!-- Dynamic pagination controls injected here -->
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 12px;">
+            <div class="brand-icon">U</div>
+            <div class="brand-text">
+              <h1 style="color: #ffffff;">ScholarConnect</h1>
+              <span>United International University</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Ensuring UIU research is indexed, searchable, and openly accessible to academic communities worldwide.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Repository Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="repository.html">All Publications</a></li>
+            <li><a href="repository.html?type=journal">Journal Papers</a></li>
+            <li><a href="repository.html?type=conference">Conference Proceedings</a></li>
+            <li><a href="repository.html?type=thesis">Undergraduate Theses</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Research Groups</h4>
+          <ul class="footer-links" id="footer-labs-list">
+            <li><a href="repository.html">Browse by Research Center</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Open Science Policy</h4>
+          <ul class="footer-links">
+            <li><a href="#">Creative Commons CC BY 4.0</a></li>
+            <li><a href="#">Institutional Pre-print Archiving</a></li>
+            <li><a href="#">DOI Minting &amp; Indexing</a></li>
+            <li><a href="#">Contact UIU Research Wing</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; UIU ScholarConnect. United International University. All rights reserved.</div>
+        <div>Open Science for Academic Excellence.</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

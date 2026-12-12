@@ -1,0 +1,308 @@
+/* ===================================================================
+   UIU ScholarConnect - Verified Researcher Profile Stylesheet
+   =================================================================== */
+
+/* Profile Header Card */
+.profile-header-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  margin-bottom: 28px;
+}
+
+.profile-cover {
+  height: 140px;
+  background: linear-gradient(120deg, #132240 0%, #1e3966 50%, #f36f21 100%);
+  position: relative;
+}
+
+.profile-header-body {
+  padding: 0 32px 28px;
+  position: relative;
+}
+
+.profile-avatar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: -60px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.profile-avatar-wrapper {
+  position: relative;
+}
+
+.profile-avatar-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  background-color: var(--uiu-navy);
+  color: #ffffff;
+  font-size: 2.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+
+.verified-shield-badge {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background-color: #059669;
+  color: #ffffff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-actions-group {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.profile-identity h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--uiu-navy-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.profile-tagline {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.profile-meta-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.profile-meta-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.profile-meta-tag strong {
+  color: var(--text-primary);
+}
+
+/* Verification Ribbon on Profile */
+.verification-status-box {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: #065f46;
+}
+
+.verification-status-box strong {
+  color: #047857;
+}
+
+/* Profile Metrics Ribbon */
+.profile-metrics-strip {
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  padding: 18px 24px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.profile-metric-cell {
+  border-right: 1px solid var(--border-color);
+}
+
+.profile-metric-cell:last-child {
+  border-right: none;
+}
+
+.profile-metric-value {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--uiu-navy-dark);
+}
+
+.profile-metric-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Main Profile Layout: Content & Sidebar */
+.profile-content-layout {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+/* Tab Navigation */
+.profile-tabs {
+  display: flex;
+  border-bottom: 2px solid var(--border-color);
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.profile-tab {
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-tab.active {
+  color: var(--uiu-orange);
+  border-bottom-color: var(--uiu-orange);
+}
+
+.profile-tab:hover {
+  color: var(--uiu-orange);
+}
+
+.tab-badge {
+  background-color: #f1f5f9;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+.profile-tab.active .tab-badge {
+  background-color: var(--uiu-orange-light);
+  color: var(--uiu-orange);
+}
+
+/* Profile Sidebar Cards */
+.profile-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.profile-card {
+  background-color: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-card-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--uiu-navy-dark);
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.interest-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.interest-pill {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.academic-link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.academic-link-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  transition: color 0.2s ease;
+}
+
+.academic-link-item:hover {
+  color: var(--uiu-orange);
+}
+
+.academic-link-icon {
+  width: 28px;
+  height: 28px;
+  background-color: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--uiu-navy);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .profile-metrics-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .profile-content-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .profile-metrics-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+}

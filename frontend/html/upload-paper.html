@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Paper &amp; Deposit Research - UIU ScholarConnect</title>
+  <!-- Global & Form Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/forms.css">
+  <link rel="stylesheet" href="../css/coauthors.css">
+</head>
+<body>
+
+  <!-- Verification Ribbon -->
+  <div class="uiu-exclusive-banner">
+    <span class="uiu-exclusive-badge">UIU DEPOSIT PORTAL</span>
+    <span>Deposit your published paper or preprint to the UIU institutional open-access repository.</span>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">U</div>
+        <div class="brand-text">
+          <h1>ScholarConnect</h1>
+          <span>UIU Research Platform</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="repository.html" class="nav-link">Search Papers</a>
+        <a href="coauthors.html" class="nav-link">Find Co-Authors</a>
+        <a href="upload-paper.html" class="nav-link active">Share Paper</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="profile.html" id="nav-user-pill" class="user-pill">
+          <div id="nav-user-avatar" class="user-avatar-small">--</div>
+          <div class="user-pill-info">
+            <span id="nav-user-name" class="user-pill-name">Profile</span>
+            <span id="nav-user-role" class="user-pill-role">Verification Status</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Upload Wizard Container -->
+  <div class="form-page-container">
+    <div class="form-card">
+
+      <div class="form-header">
+        <h1>Share Research &amp; Open Access Paper</h1>
+        <p>Deposit your research to keep it openly accessible to the UIU academic community and researchers worldwide.</p>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="stepper-bar" id="upload-stepper">
+        <div class="step-item active" data-step="1">
+          <div class="step-circle">1</div>
+          <span class="step-label">Basic Info</span>
+        </div>
+        <div class="step-item" data-step="2">
+          <div class="step-circle">2</div>
+          <span class="step-label">UIU Authors</span>
+        </div>
+        <div class="step-item" data-step="3">
+          <div class="step-circle">3</div>
+          <span class="step-label">Publication</span>
+        </div>
+        <div class="step-item" data-step="4">
+          <div class="step-circle">4</div>
+          <span class="step-label">PDF &amp; Data</span>
+        </div>
+        <div class="step-item" data-step="5">
+          <div class="step-circle">5</div>
+          <span class="step-label">Open License</span>
+        </div>
+      </div>
+
+      <!-- Form Content -->
+      <form id="upload-paper-form" action="/api/papers" method="POST" enctype="multipart/form-data">
+
+        <!-- Section: Basic Information -->
+        <div class="form-section-title">1. Paper Identification</div>
+
+        <div class="form-group">
+          <label class="form-label" for="paper-title-input">Full Research Paper Title *</label>
+          <input type="text" id="paper-title-input" name="title" class="form-input" placeholder="Enter the full title of your research paper" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="paper-dept-select">Primary UIU Department *</label>
+            <select id="paper-dept-select" name="department" class="form-select" required>
+              <option value="">Select Department...</option>
+              <!-- Departments loaded dynamically from backend -->
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="paper-lab-select">UIU Research Lab / Center Affiliation</label>
+            <select id="paper-lab-select" name="lab" class="form-select">
+              <option value="">None / Independent Research</option>
+              <!-- Labs loaded dynamically from backend -->
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="paper-abstract-input">Abstract *</label>
+          <textarea id="paper-abstract-input" name="abstract" class="form-textarea" rows="5" placeholder="Paste the complete abstract of the paper..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="paper-keywords-input">Keywords / Domain Tags *</label>
+          <input type="text" id="paper-keywords-input" name="keywords" class="form-input" placeholder="Enter comma-separated research keywords" required>
+        </div>
+
+        <!-- Section: Authors & Verification -->
+        <div class="form-section-title" style="margin-top: 28px;">2. Verified UIU Co-Authors</div>
+
+        <!-- Logged-in primary author card populated dynamically from authenticated session -->
+        <div id="current-author-container">
+          <!-- Authenticated UIU author details injected here -->
+        </div>
+
+        <!-- Added co-authors list populated dynamically -->
+        <div id="added-coauthors-list" style="margin-bottom: 14px;">
+          <!-- Verified co-authors injected here -->
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="coauthor-lookup-input">Add UIU Co-Author (Student ID or @uiu.ac.bd Email)</label>
+          <div style="display: flex; gap: 10px;">
+            <input type="text" id="coauthor-lookup-input" class="form-input" placeholder="Enter UIU Student ID or institutional email">
+            <button type="button" id="add-coauthor-btn" class="btn btn-navy">+ Add</button>
+          </div>
+          <span class="form-helper">Verified co-authors will automatically have this paper linked to their ScholarConnect profile.</span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="paper-advisor-input">Faculty Advisor / Principal Investigator</label>
+          <input type="text" id="paper-advisor-input" name="facultyAdvisor" class="form-input" placeholder="Enter faculty advisor name and department">
+        </div>
+
+        <!-- Section: Publication Status & Venue -->
+        <div class="form-section-title" style="margin-top: 28px;">3. Publication Status &amp; Venue</div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="paper-status-select">Publication Status *</label>
+            <select id="paper-status-select" name="publicationStatus" class="form-select" required>
+              <option value="">Select status...</option>
+              <option value="published">Published &amp; Peer-Reviewed</option>
+              <option value="accepted">Accepted / In Press</option>
+              <option value="preprint">Preprint / Working Paper</option>
+              <option value="capstone">UIU Capstone Thesis / Final Report</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="paper-year-input">Publication Year *</label>
+            <input type="number" id="paper-year-input" name="publicationYear" class="form-input" min="2000" max="2100" placeholder="YYYY" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="paper-venue-input">Journal / Conference Name *</label>
+            <input type="text" id="paper-venue-input" name="venue" class="form-input" placeholder="Enter journal, conference, or thesis name" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="paper-doi-input">Digital Object Identifier (DOI)</label>
+            <input type="text" id="paper-doi-input" name="doi" class="form-input" placeholder="Enter DOI if available">
+          </div>
+        </div>
+
+        <!-- Section: File Upload & Code -->
+        <div class="form-section-title" style="margin-top: 28px;">4. Full-Text Document &amp; Research Artifacts</div>
+
+        <label class="upload-dropzone" for="paper-pdf-file" style="display: block;">
+          <input type="file" id="paper-pdf-file" name="pdfFile" accept=".pdf" required style="display: none;">
+          <div class="dropzone-icon">&#x1F4C2;</div>
+          <div id="dropzone-filename" class="dropzone-text">Click or drag &amp; drop Full-Text PDF here</div>
+          <div class="dropzone-subtext">PDF only, max file size 25MB (Open Access Author Copy)</div>
+        </label>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="paper-code-url">GitHub / Code Repository URL</label>
+            <input type="url" id="paper-code-url" name="codeUrl" class="form-input" placeholder="https://github.com/...">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="paper-dataset-url">Open Dataset URL</label>
+            <input type="url" id="paper-dataset-url" name="datasetUrl" class="form-input" placeholder="https://...">
+          </div>
+        </div>
+
+        <!-- Section: Open Access License -->
+        <div class="form-section-title" style="margin-top: 28px;">5. Open Access Declaration</div>
+
+        <label class="checkbox-card">
+          <input type="checkbox" id="license-ccby" name="licenseAccepted" required>
+          <div class="checkbox-card-content">
+            <h5>Creative Commons Attribution 4.0 International (CC BY 4.0)</h5>
+            <p>I confirm that this submission grants permission for anyone to read, download, copy, and distribute this work with appropriate academic citation.</p>
+          </div>
+        </label>
+
+        <label class="checkbox-card">
+          <input type="checkbox" id="license-uiu" name="mandateAccepted" required>
+          <div class="checkbox-card-content">
+            <h5>UIU Institutional Repository Mandate</h5>
+            <p>I certify that I am a verified student or alumnus of United International University and have obtained consent from all co-authors to deposit this record.</p>
+          </div>
+        </label>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+          <a href="repository.html" class="btn btn-outline">Cancel</a>
+          <button type="submit" class="btn btn-primary" style="padding: 12px 30px; font-size: 1rem;">
+            &#x1F4E4; Deposit Paper to UIU Repository
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border: none; padding-top: 0;">
+        <div>&copy; UIU ScholarConnect. United International University. All rights reserved.</div>
+        <div>Open Science &bull; Open Access &bull; Verified Research</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

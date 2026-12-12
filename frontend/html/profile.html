@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Researcher Profile | UIU ScholarConnect</title>
+  <!-- Global & Profile Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/profile.css">
+  <link rel="stylesheet" href="../css/repository.css">
+</head>
+<body>
+
+  <!-- Verification Ribbon -->
+  <div class="uiu-exclusive-banner">
+    <span class="uiu-exclusive-badge">VERIFIED PROFILE</span>
+    <span>Identity validated through United International University institutional credentials.</span>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">U</div>
+        <div class="brand-text">
+          <h1>ScholarConnect</h1>
+          <span>UIU Research Platform</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="repository.html" class="nav-link">Search Papers</a>
+        <a href="coauthors.html" class="nav-link">Find Co-Authors</a>
+        <a href="upload-paper.html" class="nav-link">Share Paper</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="profile.html" id="nav-user-pill" class="user-pill active">
+          <div id="nav-user-avatar" class="user-avatar-small">--</div>
+          <div class="user-pill-info">
+            <span id="nav-user-name" class="user-pill-name">Profile</span>
+            <span id="nav-user-role" class="user-pill-role">Verification Status</span>
+          </div>
+        </a>
+        <a href="upload-paper.html" class="btn btn-primary btn-sm">+ Share Paper</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Profile Page Content -->
+  <main class="container section-padding" style="padding-top: 28px;" id="profile-root" data-endpoint="/api/users/:id">
+
+    <!-- Profile Header Card -->
+    <div class="profile-header-card">
+      <div class="profile-cover"></div>
+
+      <div class="profile-header-body">
+        <div class="profile-avatar-row">
+          <div class="profile-avatar-wrapper">
+            <div id="profile-avatar" class="profile-avatar-large">--</div>
+            <div id="profile-verified-shield" class="verified-shield-badge" title="UIU Verified Scholar">&#x2714;</div>
+          </div>
+
+          <div class="profile-actions-group">
+            <a href="coauthors.html#post-form" id="profile-invite-btn" class="btn btn-primary btn-sm">&#x1F91D; Invite to Co-Author</a>
+            <button type="button" id="profile-message-btn" class="btn btn-outline btn-sm">&#x2709;&#xFE0F; Send Message</button>
+            <button type="button" id="profile-share-btn" class="btn btn-outline btn-sm">&#x1F517; Share</button>
+          </div>
+        </div>
+
+        <div class="profile-identity">
+          <h2>
+            <span id="profile-full-name">--</span>
+            <span id="profile-role-badge" class="badge badge-student">--</span>
+          </h2>
+          <div id="profile-tagline" class="profile-tagline">
+            <!-- Researcher title & affiliation loaded from backend -->
+          </div>
+
+          <div class="profile-meta-tags">
+            <div class="profile-meta-tag">
+              <span>&#x1F393;</span>
+              <span id="profile-degree-id">--</span>
+            </div>
+            <div class="profile-meta-tag">
+              <span>&#x1F4CD;</span>
+              <span id="profile-location">--</span>
+            </div>
+            <div class="profile-meta-tag">
+              <span>&#x2709;&#xFE0F;</span>
+              <span id="profile-email">--</span>
+            </div>
+          </div>
+
+          <!-- Institutional Verification Banner -->
+          <div class="verification-status-box" id="profile-verification-box">
+            <div>
+              <span>&#x2705;</span>
+              <span id="profile-verification-text">Institutional Verification Status</span>
+            </div>
+            <span id="profile-verification-code" style="font-weight: 700; color: #047857;">--</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Impact Metrics Ribbon (Populated dynamically from backend) -->
+    <div class="profile-metrics-strip">
+      <div class="profile-metric-cell">
+        <div id="profile-stat-publications" class="profile-metric-value">--</div>
+        <div class="profile-metric-label">Publications</div>
+      </div>
+      <div class="profile-metric-cell">
+        <div id="profile-stat-citations" class="profile-metric-value">--</div>
+        <div class="profile-metric-label">Citations</div>
+      </div>
+      <div class="profile-metric-cell">
+        <div id="profile-stat-hindex" class="profile-metric-value">--</div>
+        <div class="profile-metric-label">h-index</div>
+      </div>
+      <div class="profile-metric-cell">
+        <div id="profile-stat-coauthors" class="profile-metric-value">--</div>
+        <div class="profile-metric-label">Co-Authors</div>
+      </div>
+      <div class="profile-metric-cell">
+        <div id="profile-stat-downloads" class="profile-metric-value">--</div>
+        <div class="profile-metric-label">PDF Downloads</div>
+      </div>
+    </div>
+
+    <!-- Main Two-Column Profile Body -->
+    <div class="profile-content-layout">
+
+      <!-- Left Column: Tabs & Main Content -->
+      <section>
+
+        <!-- Tab Navigation -->
+        <div class="profile-tabs" id="profile-tabs">
+          <button type="button" class="profile-tab active" data-tab="publications">
+            Publications &amp; Preprints
+            <span id="tab-count-publications" class="tab-badge">0</span>
+          </button>
+          <button type="button" class="profile-tab" data-tab="collaborations">
+            Open Co-Author Calls
+            <span id="tab-count-collabs" class="tab-badge">0</span>
+          </button>
+          <button type="button" class="profile-tab" data-tab="artifacts">
+            Datasets &amp; Artifacts
+            <span id="tab-count-artifacts" class="tab-badge">0</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Tab Content Panel -->
+        <div class="papers-list" id="profile-tab-content" data-endpoint="/api/users/:id/publications">
+          <div class="empty-state">
+            Researcher publications and activities will be loaded here from the database.
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Right Column: Sidebar -->
+      <aside class="profile-sidebar">
+
+        <!-- About / Bio Card -->
+        <div class="profile-card">
+          <h3 class="profile-card-title">&#x1F464; About Researcher</h3>
+          <p id="profile-bio" style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6;">
+            <!-- Researcher biography loaded from backend -->
+          </p>
+        </div>
+
+        <!-- Research Domains & Skills -->
+        <div class="profile-card">
+          <h3 class="profile-card-title">&#x1F9E0; Research Interests &amp; Skills</h3>
+          <div class="interest-pill-list" id="profile-interests">
+            <!-- Research interest pills injected dynamically from backend -->
+          </div>
+        </div>
+
+        <!-- External Academic Profiles -->
+        <div class="profile-card">
+          <h3 class="profile-card-title">&#x1F310; Academic &amp; Code Links</h3>
+          <div class="academic-link-list" id="profile-academic-links">
+            <!-- Google Scholar, ORCID, GitHub, ResearchGate links injected dynamically -->
+          </div>
+        </div>
+
+        <!-- UIU Labs & Faculty Collaborators -->
+        <div class="profile-card">
+          <h3 class="profile-card-title">&#x1F3EB; UIU Lab Affiliations</h3>
+          <div id="profile-lab-affiliations" style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
+            <!-- Lab affiliations and faculty mentors injected dynamically -->
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 12px;">
+            <div class="brand-icon">U</div>
+            <div class="brand-text">
+              <h1 style="color: #ffffff;">ScholarConnect</h1>
+              <span>United International University</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Empowering UIU students and alumni with verified profiles and an open research repository.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="repository.html">Search Papers</a></li>
+            <li><a href="coauthors.html">Find Co-Authors</a></li>
+            <li><a href="upload-paper.html">Deposit Research</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>UIU Verification</h4>
+          <ul class="footer-links">
+            <li><a href="login-register.html">Student Portal</a></li>
+            <li><a href="login-register.html">Alumni Network</a></li>
+            <li><a href="#">Security &amp; Integrity</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Campus Location</h4>
+          <p style="font-size: 0.85rem; color: #94a3b8; line-height: 1.5;">
+            United City, Madani Avenue, Badda, Dhaka 1212, Bangladesh.
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; UIU ScholarConnect. United International University. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

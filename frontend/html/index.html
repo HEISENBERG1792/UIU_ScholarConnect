@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIU ScholarConnect - Research Collaboration Platform for UIU</title>
+  <!-- Global & Home Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/home.css">
+</head>
+
+<body>
+
+  <!-- Exclusive UIU Verification Announcement Bar -->
+  <div class="uiu-exclusive-banner">
+    <span class="uiu-exclusive-badge">UIU EXCLUSIVE</span>
+    <span>A trusted research network exclusively for <strong>United International University</strong> students, faculty
+      &amp; alumni.</span>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">U</div>
+        <div class="brand-text">
+          <h1>ScholarConnect</h1>
+          <span>UIU Research Platform</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="repository.html" class="nav-link">Search Papers</a>
+        <a href="coauthors.html" class="nav-link">Find Co-Authors</a>
+        <a href="upload-paper.html" class="nav-link">Share Paper</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Populated dynamically when user session is active -->
+        <a href="profile.html" id="nav-user-pill" class="user-pill" title="View Verified UIU Profile">
+          <div id="nav-user-avatar" class="user-avatar-small">--</div>
+          <div class="user-pill-info">
+            <span id="nav-user-name" class="user-pill-name">Profile</span>
+            <span id="nav-user-role" class="user-pill-role">Verification Status</span>
+          </div>
+        </a>
+        <a href="login-register.html" id="nav-auth-btn" class="btn btn-primary btn-sm">UIU Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-content">
+      <div class="hero-tag">
+        <span>&#x1F393; Exclusively for UIU Students &amp; Alumni</span>
+      </div>
+      <h1 class="hero-title">
+        Accelerate Academic Research &amp; <span>Co-Author</span> the Future of UIU
+      </h1>
+      <p class="hero-subtitle">
+        Share pre-prints and published papers, discover multidisciplinary research partners across UIU departments, and
+        keep published scientific work openly accessible to all.
+      </p>
+
+      <!-- Central Search Box -->
+      <form action="repository.html" method="GET" class="hero-search-wrapper" id="hero-search-form">
+        <select name="department" id="hero-department-select">
+          <option value="all">All Fields</option>
+          <!-- Additional departments populated dynamically from backend -->
+        </select>
+        <input type="text" name="q" placeholder="Search papers, datasets, topics, or UIU researchers...">
+        <button type="submit" class="btn btn-primary">Search Repository</button>
+      </form>
+
+      <!-- Popular Search Tags (Populated dynamically from backend) -->
+      <div class="hero-quick-tags" id="popular-search-tags">
+        <span>Popular Searches:</span>
+        <!-- Dynamic search tags injected here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Statistics Ribbon (Populated dynamically from backend) -->
+  <section class="metrics-section">
+    <div class="container">
+      <div class="metrics-grid" id="platform-metrics">
+        <div class="metric-item">
+          <div class="metric-number" id="stat-papers">--</div>
+          <div class="metric-label">Open Access UIU Papers</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number" id="stat-researchers">--</div>
+          <div class="metric-label">Verified Student &amp; Alumni Researchers</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number" id="stat-collaborations">--</div>
+          <div class="metric-label">Active Co-Author Calls</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number" id="stat-open-access">--</div>
+          <div class="metric-label">Institutional Verification &amp; Access</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Pillars Section -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Empowering Campus Research</span>
+        <h2 class="section-heading">Why UIU ScholarConnect?</h2>
+        <p class="section-subheading">A single dedicated ecosystem engineered to eliminate research silos between UIU
+          undergrads, graduate researchers, and global alumni.</p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-icon-box">&#x1F4DA;</div>
+          <h3 class="pillar-title">Open Access Repository</h3>
+          <p class="pillar-desc">
+            Deposit journal articles, conference papers, capstone reports, and preprints. Ensure your hard work is
+            indexed, citable via BibTeX, and readable worldwide without paywalls.
+          </p>
+          <a href="repository.html" class="pillar-link">Browse Open Papers &rarr;</a>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon-box">&#x1F91D;</div>
+          <h3 class="pillar-title">Find Co-Authors &amp; Labs</h3>
+          <p class="pillar-desc">
+            Need a domain specialist, alumni mentor, or data analyst? Post collaboration requests and match with
+            verified UIU teammates across departments.
+          </p>
+          <a href="coauthors.html" class="pillar-link">Explore Co-Author Calls &rarr;</a>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-icon-box">&#x2714;&#xFE0F;</div>
+          <h3 class="pillar-title">Verified UIU Profiles</h3>
+          <p class="pillar-desc">
+            Profiles validated using institutional emails or UIU student IDs. Build your verified academic portfolio,
+            showcase research metrics, and connect with faculty.
+          </p>
+          <a href="profile.html" class="pillar-link">View Researcher Profile &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dual Split Section: Recent Papers & Co-Author Requests (Dynamic) -->
+  <section class="section-padding" style="background-color: #f1f5f9;">
+    <div class="container">
+      <div class="dual-section-grid">
+
+        <!-- Column 1: Featured Recent Papers -->
+        <div class="section-card">
+          <div class="section-card-header">
+            <h3 class="section-card-title">&#x1F4C4; Recently Published UIU Papers</h3>
+            <a href="repository.html" class="btn btn-outline btn-sm">View All</a>
+          </div>
+
+          <div id="recent-papers-list" data-endpoint="/api/papers/recent">
+            <div class="empty-state">
+              Recent publications will be loaded here from the repository database.
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 2: Active Co-Author Collaboration Calls -->
+        <div class="section-card">
+          <div class="section-card-header">
+            <h3 class="section-card-title">&#x1F91D; Seeking Co-Authors</h3>
+            <a href="coauthors.html" class="btn btn-outline btn-sm">Explore Board</a>
+          </div>
+
+          <div id="recent-collabs-list" data-endpoint="/api/collaborations/recent">
+            <div class="empty-state">
+              Active co-author requests will be loaded here from the database.
+            </div>
+          </div>
+
+          <div style="text-align: center; margin-top: 16px;">
+            <a href="coauthors.html#post-form" class="btn btn-navy" style="width: 100%;">+ Post Your Co-Author Call</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- UIU Research Labs & Clusters (Dynamic) -->
+  <section class="section-padding">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">UIU Research Ecosystem</span>
+        <h2 class="section-heading">Featured Laboratories &amp; Research Centers</h2>
+        <p class="section-subheading">Collaborate with university institutes and specialized research groups.</p>
+      </div>
+
+      <div class="lab-grid" id="featured-labs-grid" data-endpoint="/api/labs">
+        <div class="empty-state" style="grid-column: 1 / -1;">
+          UIU laboratories and research centers will be loaded here from the database.
+        </div>
+      </div>
+
+      <!-- Call to Action Banner -->
+      <div class="cta-banner">
+        <h2>Ready to Publish or Find Research Partners?</h2>
+        <p>Join verified UIU students, faculty mentors, and working alumni building the university's academic footprint.
+        </p>
+        <div class="cta-buttons">
+          <a href="upload-paper.html" class="btn btn-primary">Share Your Paper Now</a>
+          <a href="coauthors.html" class="btn btn-outline"
+            style="color: #fff; border-color: rgba(255,255,255,0.4, ); color: #f36f21;">Post a Co-Author Call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 12px;">
+            <div class="brand-icon">U</div>
+            <div class="brand-text">
+              <h1 style="color: #ffffff;">ScholarConnect</h1>
+              <span>United International University</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            The official open-access research repository and co-author matching hub built exclusively for the students,
+            faculty, and alumni of United International University (UIU).
+          </p>
+          <div class="footer-badge-list">
+            <span class="footer-badge">&#x1F4CD; Madani Avenue, Badda, Dhaka 1212</span>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <ul class="footer-links">
+            <li><a href="repository.html">Search Papers</a></li>
+            <li><a href="coauthors.html">Find Co-Authors</a></li>
+            <li><a href="upload-paper.html">Deposit Research</a></li>
+            <li><a href="profile.html">Verified Profiles</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Departments</h4>
+          <ul class="footer-links" id="footer-departments-list">
+            <li><a href="repository.html?dept=cse">Computer Science &amp; Engineering</a></li>
+            <li><a href="repository.html?dept=eee">Electrical &amp; Electronic Eng.</a></li>
+            <li><a href="repository.html?dept=civil">Civil Engineering</a></li>
+            <li><a href="repository.html?dept=bba">School of Business &amp; Econ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institutional Links</h4>
+          <ul class="footer-links">
+            <li><a href="https://www.uiu.ac.bd" target="_blank">UIU Main Website &nearr;</a></li>
+            <li><a href="login-register.html">Student ID &amp; Email Verification</a></li>
+            <li><a href="login-register.html">Alumni Network Portal</a></li>
+            <li><a href="repository.html">Open Access Policy</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; UIU ScholarConnect. United International University. All rights reserved.</div>
+        <div>Keep Published Work Openly Accessible.</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

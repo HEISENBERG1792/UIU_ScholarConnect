@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Co-Authors - UIU ScholarConnect Matchmaking</title>
+  <!-- Global & Co-Author Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/coauthors.css">
+</head>
+<body>
+
+  <!-- Verification Ribbon -->
+  <div class="uiu-exclusive-banner">
+    <span class="uiu-exclusive-badge">UIU COLLABORATION BOARD</span>
+    <span>Match with verified UIU student researchers, lab partners, and experienced alumni co-authors.</span>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">U</div>
+        <div class="brand-text">
+          <h1>ScholarConnect</h1>
+          <span>UIU Research Platform</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="repository.html" class="nav-link">Search Papers</a>
+        <a href="coauthors.html" class="nav-link active">Find Co-Authors</a>
+        <a href="upload-paper.html" class="nav-link">Share Paper</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="profile.html" id="nav-user-pill" class="user-pill">
+          <div id="nav-user-avatar" class="user-avatar-small">--</div>
+          <div class="user-pill-info">
+            <span id="nav-user-name" class="user-pill-name">Profile</span>
+            <span id="nav-user-role" class="user-pill-role">Verification Status</span>
+          </div>
+        </a>
+        <a href="#post-form" class="btn btn-primary btn-sm">+ Post Collaboration</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner Header -->
+  <section class="collab-header-banner">
+    <div class="container collab-header-grid">
+      <div class="collab-header-text">
+        <h1>Find Research Partners &amp; Co-Authors</h1>
+        <p>
+          Need a technical specialist, statistical analyst, or alumni co-author for your next paper or capstone? Explore open calls posted by verified UIU scholars.
+        </p>
+        <div class="collab-stats-badges">
+          <span class="collab-stat-badge">&#x1F91D; <span id="stat-active-calls">--</span> Active Project Calls</span>
+          <span class="collab-stat-badge">&#x1F393; <span id="stat-capstones">--</span> UIU Capstones In Progress</span>
+          <span class="collab-stat-badge">&#x1F4BC; <span id="stat-mentorships">--</span> Alumni Mentorships</span>
+        </div>
+      </div>
+      <div>
+        <a href="#post-form" class="btn btn-primary" style="font-size: 1rem; padding: 12px 24px;">
+          &#x2795; Post a Co-Author Request
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main class="container">
+
+    <!-- Filter & Search Controls -->
+    <form id="collab-filter-form" class="collab-filter-bar">
+      <div>
+        <input type="text" id="collab-search-input" name="q" placeholder="Search by research topic, skill, or project title..." class="collab-search-input">
+      </div>
+      <div>
+        <select id="collab-filter-dept" name="department" class="collab-select">
+          <option value="all">All Departments</option>
+          <!-- Additional departments loaded dynamically from backend -->
+        </select>
+      </div>
+      <div>
+        <select id="collab-filter-stage" name="stage" class="collab-select">
+          <option value="all">All Project Stages</option>
+          <option value="ideation">Ideation / Proposal</option>
+          <option value="methodology">Methodology / Data</option>
+          <option value="drafting">Drafting Paper</option>
+          <option value="submission">Ready for Submission</option>
+        </select>
+      </div>
+      <div>
+        <select id="collab-filter-venue" name="venue" class="collab-select">
+          <option value="all">All Target Venues</option>
+          <option value="conference">Conferences</option>
+          <option value="journal">Journals</option>
+          <option value="capstone">UIU Capstone Thesis</option>
+        </select>
+      </div>
+      <div>
+        <button type="submit" class="btn btn-navy" style="width: 100%;">Filter</button>
+      </div>
+    </form>
+
+    <!-- Active Collaboration Calls Grid (Populated dynamically from backend) -->
+    <div class="collab-grid" id="collab-grid" data-endpoint="/api/collaborations">
+      <div class="empty-state" style="grid-column: 1 / -1;">
+        Active co-author collaboration requests will be loaded here from the database.
+      </div>
+    </div>
+
+    <!-- Post a Co-Author Call Interactive Section -->
+    <section class="post-collab-section" id="post-form">
+      <div class="post-collab-header">
+        <span class="badge badge-student" style="margin-bottom: 8px;">For Verified UIU Scholars Only</span>
+        <h2>Post a New Co-Author Collaboration Call</h2>
+        <p>Looking for teammates for your research paper, thesis, or international conference submission? Share your project details below to match with verified UIU peers.</p>
+      </div>
+
+      <form id="post-collab-form" action="/api/collaborations" method="POST">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="collab-title">Project Title *</label>
+            <input type="text" id="collab-title" name="title" class="form-input" placeholder="Enter your research project title" required>
+            <span class="form-helper">Make it clear, descriptive, and academic.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="collab-department">UIU Department *</label>
+            <select id="collab-department" name="department" class="form-select" required>
+              <option value="">Select your department...</option>
+              <!-- Departments loaded dynamically from backend -->
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="collab-stage">Current Project Stage *</label>
+            <select id="collab-stage" name="stage" class="form-select" required>
+              <option value="">Select current stage...</option>
+              <option value="ideation">Ideation &amp; Literature Review</option>
+              <option value="methodology">Methodology &amp; Experiments</option>
+              <option value="drafting">Writing &amp; Drafting Manuscript</option>
+              <option value="submission">Final Review &amp; Venue Submission</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="collab-venue">Target Publication Venue *</label>
+            <input type="text" id="collab-venue" name="targetVenue" class="form-input" placeholder="Enter target journal, conference, or thesis" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="collab-summary">Project Summary &amp; Objectives *</label>
+          <textarea id="collab-summary" name="summary" class="form-textarea" rows="4" placeholder="Briefly describe what your research is solving, the current progress, and what datasets or hardware are already prepared..." required></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="collab-skills">Skills / Roles Needed (comma separated) *</label>
+            <input type="text" id="collab-skills" name="skillsNeeded" class="form-input" placeholder="Enter required technical or writing skills" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="collab-slots">Open Slots &amp; Deadline</label>
+            <div style="display: flex; gap: 10px;">
+              <select id="collab-slots" name="openSlots" class="form-select" style="width: 120px;">
+                <option value="1">1 Slot</option>
+                <option value="2">2 Slots</option>
+                <option value="3">3 Slots</option>
+                <option value="4">4+ Slots</option>
+              </select>
+              <input type="date" id="collab-deadline" name="deadline" class="form-input">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="collab-advisor">UIU Faculty Supervisor (if applicable)</label>
+          <input type="text" id="collab-advisor" name="facultyAdvisor" class="form-input" placeholder="Enter faculty advisor name">
+        </div>
+
+        <div style="text-align: center; margin-top: 24px;">
+          <button type="submit" class="btn btn-primary" style="padding: 12px 36px; font-size: 1rem;">
+            &#x1F680; Publish Collaboration Request
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 12px;">
+            <div class="brand-icon">U</div>
+            <div class="brand-text">
+              <h1 style="color: #ffffff;">ScholarConnect</h1>
+              <span>United International University</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Bridging students, faculty advisors, and industry alumni to co-author meaningful, high-impact research.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Matchmaking</h4>
+          <ul class="footer-links">
+            <li><a href="coauthors.html">Active Project Calls</a></li>
+            <li><a href="#post-form">Post Collaboration</a></li>
+            <li><a href="profile.html">Find Mentors</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>UIU Departments</h4>
+          <ul class="footer-links">
+            <li><a href="repository.html?dept=cse">CSE Collaborations</a></li>
+            <li><a href="repository.html?dept=eee">EEE Projects</a></li>
+            <li><a href="repository.html?dept=ds">Data Science &amp; AI</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul class="footer-links">
+            <li><a href="#">Co-Authorship Guidelines</a></li>
+            <li><a href="#">UIU Ethics Board &amp; IRB</a></li>
+            <li><a href="login-register.html">Student Verification</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; UIU ScholarConnect. United International University. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

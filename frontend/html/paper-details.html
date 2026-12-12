@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper Details - UIU ScholarConnect</title>
+  <!-- Global & Repository Styles -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/repository.css">
+</head>
+<body>
+
+  <!-- Banner -->
+  <div class="uiu-exclusive-banner">
+    <span class="uiu-exclusive-badge">VERIFIED REPOSITORY RECORD</span>
+    <span>This paper is deposited under UIU's Open Science mandate and verified by the departmental research committee.</span>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon">U</div>
+        <div class="brand-text">
+          <h1>ScholarConnect</h1>
+          <span>UIU Research Platform</span>
+        </div>
+      </a>
+
+      <nav class="nav-menu">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="repository.html" class="nav-link active">Search Papers</a>
+        <a href="coauthors.html" class="nav-link">Find Co-Authors</a>
+        <a href="upload-paper.html" class="nav-link">Share Paper</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="profile.html" id="nav-user-pill" class="user-pill">
+          <div id="nav-user-avatar" class="user-avatar-small">--</div>
+          <div class="user-pill-info">
+            <span id="nav-user-name" class="user-pill-name">Profile</span>
+            <span id="nav-user-role" class="user-pill-role">Verification Status</span>
+          </div>
+        </a>
+        <a href="upload-paper.html" class="btn btn-primary btn-sm">+ Share Paper</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Breadcrumbs (Populated dynamically from backend) -->
+  <div style="background-color: #f1f5f9; padding: 12px 0; border-bottom: 1px solid var(--border-color); font-size: 0.85rem;">
+    <div class="container" style="display: flex; gap: 8px; color: var(--text-muted);">
+      <a href="index.html" style="color: var(--text-secondary);">Home</a> &gt;
+      <a href="repository.html" style="color: var(--text-secondary);">Repository</a> &gt;
+      <a href="repository.html" id="breadcrumb-dept" style="color: var(--text-secondary);">--</a> &gt;
+      <span id="breadcrumb-paper-id" style="color: var(--uiu-orange); font-weight: 600;">--</span>
+    </div>
+  </div>
+
+  <!-- Main Content Layout -->
+  <div class="container section-padding">
+    <div class="paper-details-container" id="paper-details-root" data-endpoint="/api/papers/:id">
+
+      <!-- Left Column: Primary Paper Details -->
+      <article class="paper-main-content">
+
+        <!-- Dynamic Badges -->
+        <div class="details-badge-row" id="paper-badges">
+          <!-- Status, access, and venue badges injected here -->
+        </div>
+
+        <h1 class="paper-full-title" id="paper-title">
+          <!-- Paper title loaded from backend -->
+        </h1>
+
+        <!-- Detailed Author List -->
+        <div class="author-affiliation-card">
+          <h4>Verified UIU Authors &amp; Affiliations</h4>
+          <div class="author-list-detailed" id="paper-authors-list">
+            <!-- Author rows injected dynamically from backend -->
+          </div>
+        </div>
+
+        <!-- Abstract Section -->
+        <section class="paper-section-block">
+          <h3 class="paper-section-heading">Abstract</h3>
+          <div class="paper-abstract-text" id="paper-abstract">
+            <!-- Abstract text loaded from backend -->
+          </div>
+        </section>
+
+        <!-- Key Contributions -->
+        <section class="paper-section-block">
+          <h3 class="paper-section-heading">Key Research Contributions</h3>
+          <ul id="paper-contributions" style="padding-left: 20px; font-size: 0.92rem; color: var(--text-secondary); line-height: 1.8; list-style-type: disc;">
+            <!-- Contribution list items loaded from backend -->
+          </ul>
+        </section>
+
+        <!-- Open Access PDF Reader Preview Box -->
+        <section class="paper-section-block" id="pdf-view">
+          <h3 class="paper-section-heading">Open Access Document Reader (PDF)</h3>
+          <div class="pdf-preview-box">
+            <div class="pdf-icon-large">&#x1F4C4;</div>
+            <h4 id="pdf-filename" style="font-size: 1.1rem; color: var(--uiu-navy-dark); margin-bottom: 6px;">
+              --
+            </h4>
+            <div id="pdf-meta" class="pdf-preview-meta">
+              <!-- File size, page count, and DOI loaded from backend -->
+            </div>
+            <div style="display: flex; justify-content: center; gap: 14px;">
+              <a href="#" id="pdf-download-btn" class="btn btn-primary">
+                &#x1F4E5; Download Full-Text PDF (Free)
+              </a>
+              <a href="#" id="pdf-viewer-btn" class="btn btn-outline">
+                &#x1F50D; Read In Interactive Viewer
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- BibTeX & Citation Section -->
+        <section class="paper-section-block">
+          <h3 class="paper-section-heading">Cite This UIU Research</h3>
+          <div style="display: flex; gap: 10px; margin-bottom: 12px;" id="citation-format-tabs">
+            <button type="button" class="btn btn-navy btn-sm" data-format="bibtex">BibTeX</button>
+            <button type="button" class="btn btn-outline btn-sm" data-format="apa">APA</button>
+            <button type="button" class="btn btn-outline btn-sm" data-format="ieee">IEEE</button>
+          </div>
+          <div class="bibtex-box">
+            <button type="button" id="copy-citation-btn" class="bibtex-copy-btn">Copy Citation</button>
+            <pre id="citation-content" style="margin: 0; font-family: inherit; white-space: pre-wrap;"><!-- Citation loaded dynamically from backend --></pre>
+          </div>
+        </section>
+
+      </article>
+
+      <!-- Right Column: Metadata, Artifacts & Metrics Sidebar -->
+      <aside class="paper-sidebar">
+
+        <!-- Metrics Box -->
+        <div class="sidebar-card">
+          <h3 class="sidebar-card-title">&#x1F4CA; Research Impact Metrics</h3>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; text-align: center; margin-bottom: 12px;">
+            <div style="background-color: #f8fafc; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+              <div id="metric-citations" style="font-size: 1.5rem; font-weight: 800; color: var(--uiu-orange);">--</div>
+              <div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">CITATIONS</div>
+            </div>
+            <div style="background-color: #f8fafc; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">
+              <div id="metric-downloads" style="font-size: 1.5rem; font-weight: 800; color: var(--uiu-navy-dark);">--</div>
+              <div style="font-size: 0.76rem; color: var(--text-muted); font-weight: 600;">DOWNLOADS</div>
+            </div>
+          </div>
+          <div id="metric-views-indexing" style="font-size: 0.82rem; color: var(--text-muted); text-align: center;">
+            Total Views: <strong id="metric-views">--</strong>
+          </div>
+        </div>
+
+        <!-- Document Metadata -->
+        <div class="sidebar-card">
+          <h3 class="sidebar-card-title">&#x1F4CB; Publication Metadata</h3>
+          <div class="metadata-list">
+            <div class="metadata-row">
+              <span class="metadata-label">DOI:</span>
+              <a href="#" id="meta-doi" class="metadata-value" style="color: var(--uiu-blue-accent);">--</a>
+            </div>
+            <div class="metadata-row">
+              <span class="metadata-label">Published In:</span>
+              <span id="meta-venue" class="metadata-value">--</span>
+            </div>
+            <div class="metadata-row">
+              <span class="metadata-label">Publication Date:</span>
+              <span id="meta-date" class="metadata-value">--</span>
+            </div>
+            <div class="metadata-row">
+              <span class="metadata-label">UIU Laboratory:</span>
+              <span id="meta-lab" class="metadata-value">--</span>
+            </div>
+            <div class="metadata-row">
+              <span class="metadata-label">Department:</span>
+              <span id="meta-department" class="metadata-value">--</span>
+            </div>
+            <div class="metadata-row">
+              <span class="metadata-label">Peer Review:</span>
+              <span id="meta-peer-review" class="metadata-value" style="color: var(--verified-badge);">--</span>
+            </div>
+            <div class="metadata-row">
+              <span class="metadata-label">Copyright License:</span>
+              <span id="meta-license" class="metadata-value">--</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Research Artifacts: Code & Dataset -->
+        <div class="sidebar-card">
+          <h3 class="sidebar-card-title">&#x1F4BE; Research Artifacts</h3>
+          <div id="paper-artifacts-list" style="display: flex; flex-direction: column; gap: 10px;">
+            <!-- Code & dataset links injected dynamically from backend -->
+          </div>
+        </div>
+
+        <!-- Collaboration Request from Authors -->
+        <div class="sidebar-card" id="paper-collab-callout" style="border-left: 4px solid var(--uiu-orange); background-color: #fffaf5;">
+          <h3 class="sidebar-card-title" style="color: var(--uiu-orange);">&#x1F91D; Collaborate with Authors</h3>
+          <p id="paper-collab-note" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 14px;">
+            Explore ongoing co-author opportunities from this paper's authors.
+          </p>
+          <a href="coauthors.html" class="btn btn-primary btn-sm" style="width: 100%;">
+            View Author's Active Co-Author Calls
+          </a>
+        </div>
+
+        <!-- Share Options -->
+        <div class="sidebar-card">
+          <h3 class="sidebar-card-title">&#x1F517; Share Paper</h3>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" id="share-copy-link-btn" class="btn btn-outline btn-sm" style="flex: 1;">&#x1F4CB; Copy Link</button>
+            <button type="button" id="share-email-btn" class="btn btn-outline btn-sm" style="flex: 1;">&#x2709;&#xFE0F; Email</button>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 12px;">
+            <div class="brand-icon">U</div>
+            <div class="brand-text">
+              <h1 style="color: #ffffff;">ScholarConnect</h1>
+              <span>United International University</span>
+            </div>
+          </div>
+          <p class="footer-desc">
+            Empowering UIU students and alumni with an open-access research repository.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="repository.html">Search Repository</a></li>
+            <li><a href="coauthors.html">Find Co-Authors</a></li>
+            <li><a href="profile.html">Researcher Profile</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>UIU Resources</h4>
+          <ul class="footer-links">
+            <li><a href="#">UIU Library Catalog</a></li>
+            <li><a href="#">UIU Research Centers</a></li>
+            <li><a href="#">Institutional Repository Policy</a></li>
+            <li><a href="#">Alumni Research Network</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Verified Access</h4>
+          <ul class="footer-links">
+            <li><a href="login-register.html">Student Sign In</a></li>
+            <li><a href="login-register.html">Alumni Verification</a></li>
+            <li><a href="upload-paper.html">Submit Pre-print</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; UIU ScholarConnect. United International University. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
