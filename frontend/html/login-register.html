@@ -3,175 +3,209 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UIU Institutional Verification &amp; Login - ScholarConnect</title>
-  <!-- Global & Form Styles -->
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/forms.css">
-  <link rel="stylesheet" href="../css/coauthors.css">
+  <title>Sign In or Create Account - UIU ScholarConnect</title>
+  <link rel="stylesheet" href="../css/login-register.css">
 </head>
-<body style="background-color: #f1f5f9;">
+<body>
 
-  <!-- Exclusive Ribbon -->
-  <div class="uiu-exclusive-banner">
-    <span class="uiu-exclusive-badge">RESTRICTED ACCESS</span>
-    <span>Only United International University (@uiu.ac.bd) email or student ID holders may access the collaboration network.</span>
+  <!-- Top Announcement Bar -->
+  <div class="banner">
+    <strong>RESTRICTED ACCESS</strong>
+    Only United International University students and alumni can use ScholarConnect.
   </div>
 
-  <!-- Minimal Header -->
-  <header style="background: #ffffff; padding: 18px 0; border-bottom: 1px solid var(--border-color); text-align: center;">
-    <div class="container">
-      <a href="index.html" class="brand-logo" style="justify-content: center;">
-        <div class="brand-icon">U</div>
-        <div class="brand-text" style="text-align: left;">
-          <h1 style="font-size: 1.3rem;">UIU ScholarConnect</h1>
-          <span style="letter-spacing: 1px;">Research Collaboration Platform</span>
-        </div>
-      </a>
-    </div>
+  <!-- Site Header -->
+  <header class="site-header">
+    <a href="index.html" class="brand">
+      <div class="brand-icon">U</div>
+      <div>
+        <h1>UIU ScholarConnect</h1>
+        <span>Research Collaboration Platform</span>
+      </div>
+    </a>
   </header>
 
   <!-- Auth Card Container -->
-  <div class="auth-container">
-    <div class="form-card">
+  <main class="wrap">
+    <div class="card">
 
-      <div style="text-align: center; margin-bottom: 24px;">
-        <h2 style="font-size: 1.5rem; color: var(--uiu-navy-dark); font-weight: 800; margin-bottom: 6px;">
-          Institutional Sign In
-        </h2>
-        <p style="font-size: 0.88rem; color: var(--text-muted);">
-          Verify your UIU affiliation to share papers and connect with co-authors
-        </p>
+      <!-- Sign In / Create Account Switch -->
+      <div class="switch" role="tablist">
+        <button type="button" id="tab-login" role="tab">Sign in</button>
+        <button type="button" id="tab-register" role="tab">Create account</button>
       </div>
 
-      <!-- Identity Type Switcher -->
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab-btn active" id="tab-student" onclick="selectTab('student');">
-          &#x1F393; Current Student
-        </button>
-        <button type="button" class="auth-tab-btn" id="tab-alumni" onclick="selectTab('alumni');">
-          &#x1F4BC; UIU Alumnus
-        </button>
-      </div>
+      <!-- Sign In Form -->
+      <section id="view-login">
+        <h2>Welcome back</h2>
+        <p class="sub">Sign in to share papers and connect with co-authors.</p>
 
-      <!-- Verification Notice Alert -->
-      <div class="auth-notice">
-        <span style="font-size: 1.2rem;">&#x1F6E1;&#xFE0F;</span>
-        <div>
-          <strong>Verified-Profile Guarantee:</strong>
-          <div style="font-size: 0.8rem; margin-top: 2px;">
-            Every account on ScholarConnect is cross-referenced with the UIU Registrar database to ensure authentic academic collaboration.
+        <form action="/api/auth/login" method="POST">
+          <div class="field">
+            <label for="login-id">UIU Student ID or email *</label>
+            <input
+              type="text"
+              id="login-id"
+              name="identifier"
+              placeholder="Enter your Student ID or email"
+              autocomplete="username"
+              required
+            >
           </div>
-        </div>
-      </div>
 
-      <!-- Student Login Form -->
-      <form id="form-student" action="/api/auth/student-login" method="POST">
-        <div class="form-group">
-          <label class="form-label" for="student-id">UIU Student ID *</label>
-          <input type="text" id="student-id" name="studentId" class="form-input" placeholder="Enter your UIU Student ID" required>
-        </div>
-
-        <div class="form-group">
-          <label class="form-label" for="student-email">Institutional Email (@uiu.ac.bd) *</label>
-          <input type="email" id="student-email" name="email" class="form-input" placeholder="Enter your @uiu.ac.bd email" required>
-          <span class="form-helper">Must be an active UIU student email address.</span>
-        </div>
-
-        <div class="form-group">
-          <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
-            <label class="form-label" for="student-password" style="margin-bottom: 0;">Password / UIU Portal Pass *</label>
-            <a href="#" id="forgot-password-link" style="font-size: 0.78rem; color: var(--uiu-orange);">Forgot?</a>
-          </div>
-          <input type="password" id="student-password" name="password" class="form-input" placeholder="Enter your password" required>
-        </div>
-
-        <div class="form-group">
-          <label class="checkbox-card" style="padding: 8px 12px; margin-bottom: 0;">
-            <input type="checkbox" id="remember-me" name="rememberMe">
-            <div class="checkbox-card-content">
-              <span style="font-size: 0.82rem; color: var(--text-primary);">Keep me signed in on this research workstation</span>
+          <div class="field">
+            <div class="label-row">
+              <label for="login-password">Password *</label>
+              <a href="#" id="forgot-password-link">Forgot password?</a>
             </div>
-          </label>
-        </div>
-
-        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem; margin-top: 14px;">
-          &#x2714; Verify &amp; Access ScholarConnect
-        </button>
-      </form>
-
-      <!-- Alumni Verification Form (Hidden by default) -->
-      <form id="form-alumni" action="/api/auth/alumni-verify" method="POST" style="display: none;">
-        <div class="form-group">
-          <label class="form-label" for="alumni-name">Full Name as per UIU Certificate *</label>
-          <input type="text" id="alumni-name" name="fullName" class="form-input" placeholder="Enter your full name" required>
-        </div>
-
-        <div class="form-grid-2">
-          <div class="form-group">
-            <label class="form-label" for="alumni-grad-year">Graduation Year *</label>
-            <input type="number" id="alumni-grad-year" name="graduationYear" class="form-input" min="2003" max="2100" placeholder="YYYY" required>
+            <div class="pw-box">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              >
+              <button type="button" class="pw-toggle" data-target="login-password">Show</button>
+            </div>
           </div>
 
-          <div class="form-group">
-            <label class="form-label" for="alumni-program">Degree Program *</label>
-            <select id="alumni-program" name="degreeProgram" class="form-select" required>
-              <option value="">Select program...</option>
-              <!-- Degree programs loaded dynamically from backend -->
-            </select>
+          <div class="check">
+            <input type="checkbox" id="remember-me" name="rememberMe">
+            <label for="remember-me">Keep me signed in on this device</label>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label class="form-label" for="alumni-id">Original UIU Student ID / Alumni ID *</label>
-          <input type="text" id="alumni-id" name="alumniId" class="form-input" placeholder="Enter your UIU Student or Alumni ID" required>
-        </div>
+          <button type="submit" class="btn">Sign in</button>
+        </form>
 
-        <div class="form-group">
-          <label class="form-label" for="alumni-email">Current Professional / Alumni Email *</label>
-          <input type="email" id="alumni-email" name="email" class="form-input" placeholder="Enter your email address" required>
-          <span class="form-helper">A one-time verification link will be sent to confirm your identity.</span>
-        </div>
+        <div class="foot-note">New to ScholarConnect? <a href="#register">Create an account</a></div>
+      </section>
 
-        <button type="submit" class="btn btn-navy" style="width: 100%; padding: 12px; font-size: 0.95rem; margin-top: 14px;">
-          &#x1F4BC; Submit Alumni Verification
-        </button>
-      </form>
+      <!-- Create Account Form -->
+      <section id="view-register" hidden>
+        <h2>Create your account</h2>
+        <p class="sub">Use your UIU details to share papers and find co-authors.</p>
 
-      <div style="text-align: center; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-color); font-size: 0.85rem; color: var(--text-muted);">
-        Not registered yet? <a href="#" id="activate-account-link" style="color: var(--uiu-orange); font-weight: 600;">Activate UIU Account</a>
-      </div>
+        <form id="register-form" action="/api/auth/register" method="POST" novalidate>
+          <div class="grid-2">
+            <div class="field">
+              <label for="reg-first-name">First name *</label>
+              <input type="text" id="reg-first-name" name="firstName" placeholder="Enter your first name">
+              <span class="error" data-for="reg-first-name"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-last-name">Last name *</label>
+              <input type="text" id="reg-last-name" name="lastName" placeholder="Enter your last name">
+              <span class="error" data-for="reg-last-name"></span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="reg-role">I am a *</label>
+              <select id="reg-role" name="role">
+                <option value="">Select one</option>
+                <option value="student">Current student</option>
+                <option value="alumni">Alumnus</option>
+              </select>
+              <span class="error" data-for="reg-role"></span>
+            </div>
+
+            <div class="field">
+              <label for="reg-student-id">UIU Student ID *</label>
+              <input type="text" id="reg-student-id" name="studentId" placeholder="Enter your UIU Student ID">
+              <span class="error" data-for="reg-student-id"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reg-email" id="reg-email-label">UIU email *</label>
+            <input type="email" id="reg-email" name="email" placeholder="yourname@uiu.ac.bd" autocomplete="email">
+            <span class="helper" id="reg-email-helper">Must end with @uiu.ac.bd</span>
+            <span class="error" data-for="reg-email"></span>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="reg-department">Department *</label>
+              <select id="reg-department" name="department">
+                <option value="">Select department</option>
+                <option>Computer Science &amp; Engineering</option>
+                <option>Electrical &amp; Electronic Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Business Administration</option>
+                <option>Economics</option>
+                <option>English</option>
+                <option>Pharmacy</option>
+                <option>Other</option>
+              </select>
+              <span class="error" data-for="reg-department"></span>
+            </div>
+
+            <!-- Shown only for alumni -->
+            <div class="field" id="alumni-extra" hidden>
+              <label for="reg-grad-year">Graduation year *</label>
+              <input type="number" id="reg-grad-year" name="graduationYear" min="2003" max="2100" placeholder="YYYY">
+              <span class="error" data-for="reg-grad-year"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="reg-password">Password *</label>
+            <div class="pw-box">
+              <input
+                type="password"
+                id="reg-password"
+                name="password"
+                placeholder="At least 8 characters"
+                autocomplete="new-password"
+              >
+              <button type="button" class="pw-toggle" data-target="reg-password">Show</button>
+            </div>
+            <div class="strength">
+              <div class="strength-bar" id="strength-bar"></div>
+            </div>
+            <span class="helper" id="strength-text">Use 8+ characters with letters and numbers.</span>
+            <span class="error" data-for="reg-password"></span>
+          </div>
+
+          <div class="field">
+            <label for="reg-confirm">Confirm password *</label>
+            <div class="pw-box">
+              <input
+                type="password"
+                id="reg-confirm"
+                name="confirmPassword"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+              >
+              <button type="button" class="pw-toggle" data-target="reg-confirm">Show</button>
+            </div>
+            <span class="error" data-for="reg-confirm"></span>
+          </div>
+
+          <div class="check">
+            <input type="checkbox" id="reg-terms" name="terms">
+            <label for="reg-terms">
+              I agree to share only my own research work and to follow UIU's academic integrity rules.
+            </label>
+          </div>
+          <span class="error terms-error" data-for="reg-terms"></span>
+
+          <button type="submit" class="btn">Create account</button>
+        </form>
+
+        <div class="foot-note">Already have an account? <a href="#login">Sign in</a></div>
+      </section>
 
     </div>
-  </div>
-
-  <!-- Tab Switching Script -->
-  <script>
-    function selectTab(type) {
-      const studentTab = document.getElementById('tab-student');
-      const alumniTab = document.getElementById('tab-alumni');
-      const formStudent = document.getElementById('form-student');
-      const formAlumni = document.getElementById('form-alumni');
-
-      if (type === 'student') {
-        studentTab.classList.add('active');
-        alumniTab.classList.remove('active');
-        formStudent.style.display = 'block';
-        formAlumni.style.display = 'none';
-      } else {
-        alumniTab.classList.add('active');
-        studentTab.classList.remove('active');
-        formStudent.style.display = 'none';
-        formAlumni.style.display = 'block';
-      }
-    }
-  </script>
+  </main>
 
   <!-- Footer -->
-  <footer class="footer" style="margin-top: 0;">
-    <div class="container" style="text-align: center; font-size: 0.84rem; color: #94a3b8;">
-      &copy; UIU ScholarConnect &bull; United International University, Madani Avenue, Dhaka 1212.
-    </div>
-  </footer>
+  <footer>&copy; UIU ScholarConnect &bull; United International University, Madani Avenue, Dhaka 1212.</footer>
 
+  <script src="../js/login-register.js" defer></script>
 </body>
 </html>

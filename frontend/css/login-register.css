@@ -1,0 +1,433 @@
+/* ===================================================================
+   UIU ScholarConnect - Sign In & Create Account Stylesheet
+   =================================================================== */
+
+:root{
+  --navy: #12285a;
+  --navy-dark: #0b1a3d;
+  --orange: #f26522;
+  --orange-dark: #d9531a;
+  --bg: #f1f5f9;
+  --border: #dbe2ea;
+  --text: #1e293b;
+  --muted: #64748b;
+  --error: #c62828;
+  --ok: #2e7d32;
+
+}
+
+/* Base Reset */
+*{
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+
+}
+
+[hidden]{
+  display: none !important;
+
+}
+
+body{
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+}
+
+a{
+  color: var(--orange);
+  text-decoration: none;
+  font-weight: 600;
+
+}
+
+a:hover{
+  text-decoration: underline;
+
+}
+
+/* ===================================================================
+   Top Banner & Header
+   =================================================================== */
+.banner{
+  background: var(--navy-dark);
+  color: #cbd5e1;
+  font-size: 0.8rem;
+  padding: 8px 16px;
+  text-align: center;
+
+}
+
+.banner strong{
+  background: var(--orange);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-right: 8px;
+  font-size: 0.72rem;
+
+}
+
+.site-header{
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+
+}
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+
+}
+
+.brand:hover{
+  text-decoration: none;
+
+}
+
+.brand-icon{
+  width: 42px;
+  height: 42px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.3rem;
+  border-bottom: 3px solid var(--orange);
+
+}
+
+.brand h1{
+  font-size: 1.25rem;
+  color: var(--navy-dark);
+  line-height: 1.2;
+
+}
+
+.brand span{
+  font-size: 0.72rem;
+  color: var(--muted);
+  letter-spacing: 1px;
+
+}
+
+/* ===================================================================
+   Auth Card & Tab Switch
+   =================================================================== */
+.wrap{
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+
+}
+
+.card{
+  background: #fff;
+  width: 100%;
+  max-width: 560px;
+  align-self: flex-start;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 24px rgba(18, 40, 90, 0.08);
+  padding: 32px;
+
+}
+
+.switch{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #eef2f7;
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 26px;
+
+}
+
+.switch button{
+  padding: 10px;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+
+}
+
+.switch button.active{
+  background: #fff;
+  color: var(--navy-dark);
+  box-shadow: 0 1px 4px rgba(18, 40, 90, 0.15);
+
+}
+
+.switch button:focus-visible{
+  outline: 2px solid var(--orange);
+
+}
+
+.card h2{
+  font-size: 1.5rem;
+  color: var(--navy-dark);
+  text-align: center;
+  margin-bottom: 6px;
+
+}
+
+.sub{
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+  margin-bottom: 24px;
+
+}
+
+/* ===================================================================
+   Form Fields & Validation
+   =================================================================== */
+.grid-2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+
+}
+
+.field{
+  margin-bottom: 16px;
+
+}
+
+label{
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+
+}
+
+input,
+select{
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  font-size: 0.92rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  transition: border-color 0.15s, box-shadow 0.15s;
+
+}
+
+input:focus,
+select:focus{
+  outline: none;
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(242, 101, 34, 0.18);
+
+}
+
+input.invalid{
+  border-color: var(--error);
+
+}
+
+input.valid{
+  border-color: var(--ok);
+
+}
+
+.helper{
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 4px;
+
+}
+
+.error{
+  display: block;
+  font-size: 0.78rem;
+  color: var(--error);
+  margin-top: 4px;
+  min-height: 1em;
+
+}
+
+.error.ok{
+  color: var(--ok);
+
+}
+
+.terms-error{
+  margin-top: -12px;
+  margin-bottom: 12px;
+
+}
+
+.label-row{
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+
+}
+
+.label-row label{
+  margin: 0;
+
+}
+
+.label-row a{
+  font-size: 0.78rem;
+  font-weight: 500;
+
+}
+
+/* ===================================================================
+   Password Input & Strength Meter
+   =================================================================== */
+.pw-box{
+  position: relative;
+
+}
+
+.pw-box input{
+  padding-right: 64px;
+
+}
+
+.pw-toggle{
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 4px 6px;
+
+}
+
+.pw-toggle:focus-visible{
+  outline: 2px solid var(--orange);
+  border-radius: 4px;
+
+}
+
+.strength{
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+
+}
+
+.strength-bar{
+  height: 100%;
+  width: 0;
+  transition: width 0.2s, background 0.2s;
+
+}
+
+.check{
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+
+}
+
+.check input{
+  width: auto;
+  margin-top: 4px;
+
+}
+
+.check label{
+  font-weight: 400;
+  margin: 0;
+
+}
+
+.btn{
+  width: 100%;
+  padding: 12px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--orange);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+
+}
+
+.btn:hover{
+  background: var(--orange-dark);
+
+}
+
+.btn:focus-visible{
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+
+}
+
+.foot-note{
+  text-align: center;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--muted);
+
+}
+
+footer{
+  text-align: center;
+  font-size: 0.82rem;
+  color: #94a3b8;
+  padding: 18px 16px;
+
+}
+
+/* ===================================================================
+   Responsive Breakpoints
+   =================================================================== */
+@media (max-width: 520px){
+  .grid-2{
+    grid-template-columns: 1fr;
+    gap: 0;
+
+  }
+  .card{
+    padding: 24px 18px;
+
+  }
+
+}

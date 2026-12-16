@@ -1,0 +1,16 @@
+/* ===================================================================
+   UIU ScholarConnect - Root Redirect Page Stylesheet
+   =================================================================== */
+
+.redirect-page{
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  text-align: center;
+  padding: 60px;
+
+}
+
+.redirect-link{
+  color: #f36f21;
+  font-weight: bold;
+
+}
